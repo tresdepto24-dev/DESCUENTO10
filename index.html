@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BonusCom - Guía Comercial y de Servicios con Descuentos</title>
+    <title>BonusCom - Generador de Monedas de Descuento</title>
     <style>
         :root {
             --primary-gold: #d4af37;
@@ -16,7 +16,7 @@
             background-color: var(--dark-bg);
             color: var(--text-light);
             margin: 0;
-            padding: 0;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -24,89 +24,74 @@
         }
         header {
             text-align: center;
-            padding: 40px 20px;
+            margin-bottom: 20px;
         }
         header h1 {
             color: var(--primary-gold);
-            font-size: 2.5rem;
-            margin-bottom: 10px;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
         }
         header p {
-            font-size: 1.1rem;
+            font-size: 1rem;
             color: #b0c4de;
         }
         .main-container {
             background-color: var(--card-bg);
             border: 2px solid var(--primary-gold);
             border-radius: 15px;
-            padding: 30px;
-            max-width: 500px;
-            width: 90%;
-            text-align: center;
+            padding: 25px;
+            max-width: 450px;
+            width: 100%;
             box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-            margin-bottom: 40px;
         }
-        /* Estilo de la moneda interactiva */
-        .coin-container {
-            perspective: 1000px;
-            margin: 30px auto;
-            width: 180px;
-            height: 180px;
-            cursor: pointer;
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
         }
-        .coin {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.8s ease;
-        }
-        .coin.flipped {
-            transform: rotateY(180deg);
-        }
-        .coin-face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            backface-visibility: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--primary-gold);
+            margin-bottom: 5px;
             font-weight: bold;
-            font-size: 1.2rem;
-            border: 5px solid #fff;
-            box-shadow: 0 0 15px var(--primary-gold);
         }
-        .coin-front {
-            background: linear-gradient(135deg, #f39c12, #f1c40f);
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #2c3e50;
+            background-color: #0b1d22;
             color: #fff;
+            font-size: 1rem;
+            box-sizing: border-box;
         }
-        .coin-back {
-            background: linear-gradient(135deg, #d4af37, #aa771c);
-            color: #fff;
-            transform: rotateY(180deg);
+        /* Vista previa de la moneda generada */
+        .preview-container {
+            margin: 20px auto;
+            display: flex;
+            justify-content: center;
+        }
+        canvas {
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            max-width: 220px;
+            height: auto;
         }
         .btn-action {
             background-color: var(--primary-gold);
             color: var(--dark-bg);
             border: none;
-            padding: 12px 25px;
+            padding: 12px;
             font-size: 1rem;
             font-weight: bold;
             border-radius: 25px;
             cursor: pointer;
+            width: 100%;
             transition: background 0.3s;
-            margin-top: 15px;
+            margin-top: 10px;
         }
         .btn-action:hover {
             background-color: #f1c40f;
-        }
-        footer {
-            margin-top: auto;
-            padding: 20px;
-            font-size: 0.9rem;
-            color: #7f8c8d;
         }
     </style>
 </head>
@@ -114,48 +99,115 @@
 
     <header>
         <h1>BonusCom</h1>
-        <p>Tu Guía Inteligente para el Ahorro y Servicios</p>
+        <p>Generador de Monedas de Beneficios Exclusivos</p>
     </header>
 
     <div class="main-container">
-        <h2>Tu Moneda de Descuentos</h2>
-        <p>Haz clic en la moneda para girarla y descubrir tus beneficios exclusivos.</p>
-        
-        <div class="coin-container" onclick="girarMoneda()">
-            <div class="coin" id="bonusCoin">
-                <div class="coin-face coin-front">BonusCom</div>
-                <div class="coin-face coin-back">¡HASTA 50%!</div>
-            </div>
+        <div class="form-group">
+            <label for="comercio">Nombre del Comercio:</label>
+            <input type="text" id="comercio" value="Ej: Librería Central" oninput="actualizarMoneda()">
         </div>
 
-        <button class="btn-action" onclick="consultarBackend()">Validar Mi Beneficio</button>
-        <p id="resultadoBackend" style="margin-top: 15px; font-size: 0.95rem; color: #f1c40f;"></p>
+        <div class="form-group">
+            <label for="direccion">Dirección:</label>
+            <input type="text" id="direccion" value="Av. Principal 122" oninput="actualizarMoneda()">
+        </div>
+
+        <div class="form-group">
+            <label for="descuento">Descuento Especial:</label>
+            <select id="descuento" onchange="actualizarMoneda()">
+                <option value="10%">10% OFF Extra</option>
+                <option value="15%" selected>15% OFF Extra</option>
+                <option value="20%">20% OFF Extra</option>
+            </select>
+        </div>
+
+        <div class="preview-container">
+            <!-- Aquí se dibuja la moneda dinámicamente -->
+            <canvas id="coinCanvas" width="400" height="400"></canvas>
+        </div>
+
+        <button class="btn-action" onclick="descargarMoneda()">Descargar Moneda</button>
     </div>
 
-    <footer>
-        &copy; 2026 BonusCom. Todos los derechos reservados.
-    </footer>
-
     <script>
-        function girarMoneda() {
-            const coin = document.getElementById('bonusCoin');
-            coin.classList.toggle('flipped');
+        const canvas = document.getElementById('coinCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function actualizarMoneda() {
+            const comercio = document.getElementById('comercio').value;
+            const direccion = document.getElementById('direccion').value;
+            const descuento = document.getElementById('descuento').value;
+
+            // Limpiar canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Fondo circular exterior (Borde dorado brillante)
+            let gradBorde = ctx.createRadialGradient(200, 200, 150, 200, 200, 200);
+            gradBorde.addColorStop(0, '#d4af37');
+            gradBorde.addColorStop(1, '#aa771c');
+            ctx.fillStyle = gradBorde;
+            ctx.beginPath();
+            ctx.arc(200, 200, 195, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Fondo de la moneda
+            let gradCentro = ctx.createLinearGradient(0, 0, 400, 400);
+            gradCentro.addColorStop(0, '#112930');
+            gradCentro.addColorStop(1, '#0b1d22');
+            ctx.fillStyle = gradCentro;
+            ctx.beginPath();
+            ctx.arc(200, 200, 180, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Círculo interno decorativo
+            ctx.strokeStyle = '#d4af37';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(200, 200, 165, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Texto: Marca
+            ctx.fillStyle = '#d4af37';
+            ctx.font = 'bold 28px "Segoe UI", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText("BonusCom", 200, 75);
+
+            // Texto: Nombre del comercio
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 22px "Segoe UI", sans-serif';
+            ctx.fillText(comercio, 200, 125);
+
+            // Texto: Dirección
+            ctx.fillStyle = '#b0c4de';
+            ctx.font = '16px "Segoe UI", sans-serif';
+            ctx.fillText(direccion, 200, 155);
+
+            // Gran número de descuento central
+            ctx.fillStyle = '#d4af37';
+            ctx.font = 'bold 65px "Segoe UI", sans-serif';
+            ctx.fillText(descuento, 200, 240);
+
+            // Subtítulo del descuento
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 16px "Segoe UI", sans-serif';
+            ctx.fillText("BENEFICIO EXCLUSIVO", 200, 275);
+
+            // Pie de la moneda aclarando la base implícita de la guía
+            ctx.fillStyle = '#7f8c8d';
+            ctx.font = '13px "Segoe UI", sans-serif';
+            ctx.fillText("+ 5% Base en Directorio", 200, 335);
         }
 
-        function consultarBackend() {
-            const mensaje = document.getElementById('resultadoBackend');
-            mensaje.innerText = "Conectando con el sistema seguro de BonusCom...";
-            
-            // AQUÍ INTEGRARÁS LA LLAMADA A TU SCRIPT DE GOOGLE (Backend oculto)
-            // Ejemplo:
-            // fetch('https://script.google.com/macros/s/TU_ID_DE_SCRIPT/exec?accion=validar')
-            //   .then(res => res.json())
-            //   .then(data => { mensaje.innerText = data.resultado; });
-
-            setTimeout(() => {
-                mensaje.innerText = "¡Beneficio validado con éxito! Código activo.";
-            }, 1500);
+        function descargarMoneda() {
+            const enlace = document.createElement('a');
+            enlace.download = 'moneda-bonuscom.png';
+            enlace.href = canvas.toDataURL('image/png');
+            enlace.click();
         }
+
+        // Dibujar la moneda al cargar la página por primera vez
+        window.onload = actualizarMoneda;
     </script>
 
 </body>
