@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BonusCom - Guía Comercial y de Servicios con Descuentos</title>
+    <style>
+        :root {
+            --primary-gold: #d4af37;
+            --dark-bg: #0b1d22;
+            --card-bg: #112930;
+            --text-light: #f4f6f7;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        header h1 {
+            color: var(--primary-gold);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        header p {
+            font-size: 1.1rem;
+            color: #b0c4de;
+        }
+        .main-container {
+            background-color: var(--card-bg);
+            border: 2px solid var(--primary-gold);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            margin-bottom: 40px;
+        }
+        /* Estilo de la moneda interactiva */
+        .coin-container {
+            perspective: 1000px;
+            margin: 30px auto;
+            width: 180px;
+            height: 180px;
+            cursor: pointer;
+        }
+        .coin {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s ease;
+        }
+        .coin.flipped {
+            transform: rotateY(180deg);
+        }
+        .coin-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            border: 5px solid #fff;
+            box-shadow: 0 0 15px var(--primary-gold);
+        }
+        .coin-front {
+            background: linear-gradient(135deg, #f39c12, #f1c40f);
+            color: #fff;
+        }
+        .coin-back {
+            background: linear-gradient(135deg, #d4af37, #aa771c);
+            color: #fff;
+            transform: rotateY(180deg);
+        }
+        .btn-action {
+            background-color: var(--primary-gold);
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        .btn-action:hover {
+            background-color: #f1c40f;
+        }
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>BonusCom</h1>
+        <p>Tu Guía Inteligente para el Ahorro y Servicios</p>
+    </header>
+
+    <div class="main-container">
+        <h2>Tu Moneda de Descuentos</h2>
+        <p>Haz clic en la moneda para girarla y descubrir tus beneficios exclusivos.</p>
+        
+        <div class="coin-container" onclick="girarMoneda()">
+            <div class="coin" id="bonusCoin">
+                <div class="coin-face coin-front">BonusCom</div>
+                <div class="coin-face coin-back">¡HASTA 50%!</div>
+            </div>
+        </div>
+
+        <button class="btn-action" onclick="consultarBackend()">Validar Mi Beneficio</button>
+        <p id="resultadoBackend" style="margin-top: 15px; font-size: 0.95rem; color: #f1c40f;"></p>
+    </div>
+
+    <footer>
+        &copy; 2026 BonusCom. Todos los derechos reservados.
+    </footer>
+
+    <script>
+        function girarMoneda() {
+            const coin = document.getElementById('bonusCoin');
+            coin.classList.toggle('flipped');
+        }
+
+        function consultarBackend() {
+            const mensaje = document.getElementById('resultadoBackend');
+            mensaje.innerText = "Conectando con el sistema seguro de BonusCom...";
+            
+            // AQUÍ INTEGRARÁS LA LLAMADA A TU SCRIPT DE GOOGLE (Backend oculto)
+            // Ejemplo:
+            // fetch('https://script.google.com/macros/s/TU_ID_DE_SCRIPT/exec?accion=validar')
+            //   .then(res => res.json())
+            //   .then(data => { mensaje.innerText = data.resultado; });
+
+            setTimeout(() => {
+                mensaje.innerText = "¡Beneficio validado con éxito! Código activo.";
+            }, 1500);
+        }
+    </script>
+
+</body>
+</html>
